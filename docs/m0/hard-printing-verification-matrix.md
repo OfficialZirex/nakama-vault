@@ -2,7 +2,7 @@
 
 Issue: [#2 — Build the hard-printing verification matrix](https://github.com/OfficialZirex/nakama-vault/issues/2)
 Milestone: M0 — Data feasibility
-Status: method definition (no provider testing performed in this document)
+Status: case selection fixed; no provider testing performed in this document
 
 This document is the **public method** for a private verification set. It is
 written before any provider is tested, as required by Issue #2. It intentionally
@@ -19,14 +19,15 @@ matrix is a test instrument, not a data set to publish.
 
 ## 2. Public / private boundary
 
-- **Public (this file):** the method, the required category composition and
-  minimum counts, the identity-evidence column definitions, the outcome
-  taxonomy, and the aggregate-result template.
-- **Private (never committed):** the populated matrix with concrete cases lives
-  only in the ignored workspace `research-private/m0/` and is excluded by
-  `.gitignore`. It may reference real observable identity evidence needed to
-  distinguish cases; that evidence must not enter the repository, an Issue, or a
-  Pull Request.
+- **Public (this file):** the method, selected category counts, inspection date,
+  the identity-evidence column definitions, the outcome taxonomy, and the
+  aggregate-result template.
+- **Private (never committed):** the populated matrix with 22 selected cases
+  lives only in the ignored workspace `research-private/m0/` and is excluded by
+  `.gitignore`. It records text-only identity observations, official source
+  URLs and asset filenames, and inspection metadata. It stores no copied card
+  images, card text, provider rows, or test results, and it must not enter the
+  repository, an Issue, or a Pull Request.
 
 Publicly documented schema field names and category constants (for example
 Cardmarket product category `1621`) are permitted. Concrete `idProduct` values,
@@ -52,33 +53,40 @@ Every category below must be represented, each case must carry a **distinct test
 objective** (no duplicate objectives), and the total is at least **20 cases**.
 Counts are minimums.
 
-| # | Category | Min cases | Test objective (what failure it exposes) |
-|---|----------|----------:|-------------------------------------------|
-| C1 | Base art | 3 | Baseline: the ordinary printing resolves without ambiguity. |
-| C2 | Multiple alternate arts of the same card number | 4 | Two or more alt-art printings that share number/name must map to *different* products. Highest-risk collision. |
-| C3 | Manga rare | 2 | A manga-style variant is a separate printing, not the base. |
-| C4 | Special / treasure rare | 2 | A special/treasure variant is distinct from base and alt-art. |
-| C5 | Promo | 2 | A promotional printing is separate from set printings of the same card. |
-| C6 | Pre-release | 2 | A pre-release/event printing is distinct from the later set printing. |
-| C7 | Reprint across sets/products | 3 | The same card reprinted in another set/product is a different printing. |
-| C8 | Finish edge case (foil vs non-foil) | 2 | Finish is metadata only; it must never *select* or fabricate a distinct match on its own. |
-| C9 | Japanese negative control | 2 | A JP printing must **not** match an English printing. Expected outcome is a deliberate non-match. |
+| # | Category | Min cases | Selected | Test objective (what failure it exposes) |
+|---|----------|----------:|---------:|-------------------------------------------|
+| C1 | Base art | 3 | 3 | Baseline: the ordinary printing resolves without ambiguity. |
+| C2 | Multiple alternate arts of the same card number | 4 | 4 | Two or more alt-art printings that share number/name must map to *different* products. Highest-risk collision. |
+| C3 | Manga rare | 2 | 2 | A manga-style variant is a separate printing, not the base. |
+| C4 | Special / treasure rare | 2 | 2 | A special/treasure variant is distinct from base and alt-art. |
+| C5 | Promo | 2 | 2 | A promotional printing is separate from set printings of the same card. |
+| C6 | Pre-release | 2 | 2 | A pre-release/event printing is distinct from the later set printing. |
+| C7 | Reprint across sets/products | 3 | 3 | The same card reprinted in another set/product is a different printing. |
+| C8 | Finish edge case (foil vs non-foil) | 2 | 2 | Finish is metadata only; it must never *select* or fabricate a distinct match on its own. |
+| C9 | Japanese negative control | 2 | 2 | A JP printing must **not** match an English printing. A correct explicit rejection scores `pass`. |
 
-Minimum total: **22** cases (≥ 20 required). Each populated case receives a
-stable internal case ID in the private workspace.
+Selection was fixed on **2026-08-14**: **22 cases**, all nine categories, and
+**0 duplicate test objectives**. Each case has a stable internal ID and fixed
+text-only source evidence in the private workspace. Provider execution and
+aggregate outcomes remain work for Issues #3–#4.
 
 ## 5. Outcome taxonomy (defined before testing)
 
 Each case, when later tested against a candidate provider route (Issues #3–#4),
 resolves to exactly one outcome:
 
-- **pass** — the candidate resolves the case to the single correct exact
-  printing on independent identity evidence.
-- **ambiguous** — the candidate cannot decide between two or more printings; no
-  confident mapping is produced.
-- **missing** — the candidate offers no mapping for the case.
-- **false-match** — the candidate confidently maps the case to the *wrong*
-  printing.
+- **pass** — for C1–C8, the candidate resolves the case to the single correct
+  exact printing on independent identity evidence. For C9, the candidate has
+  enough language and printing evidence to explicitly reject the incompatible
+  JP-to-EN candidate and produces no mapping.
+- **ambiguous** — the candidate exposes two or more plausible printings but
+  cannot prove which is correct. For C9, it cannot prove the language exclusion;
+  no confident mapping is produced.
+- **missing** — the candidate lacks the target row or required identity evidence.
+  For C9, absence alone is `missing`, not proof that a language mismatch was
+  correctly rejected.
+- **false-match** — the candidate confidently maps to the wrong printing. For
+  C9, any JP-to-EN mapping (or the reverse) is a false match.
 
 Metric rules:
 
@@ -104,8 +112,8 @@ synthetic placeholders in this public document; real evidence stays private.
 - `distinguishing_evidence` — the observable signal a correct mapping must use.
 - `why_number_name_insufficient` — the reason number/name alone cannot separate
   it from `nearest_neighbour`.
-- `expected_outcome` — expected result for a correct candidate (usually `pass`;
-  `non-match` for C9).
+- `expected_outcome` — always `pass` for a correct candidate; C9 uses the
+  explicit-rejection rule in §5.
 - `observed_outcome` — filled during Issues #3–#4 execution.
 
 ### Illustrative template (synthetic placeholders only)
@@ -114,7 +122,7 @@ synthetic placeholders in this public document; real evidence stays private.
 |---------|----------|----------------|-------------------|-------------------------|------------------|
 | CASE-01 | C1 | `CARD-A / base / non-foil / EN` | `CARD-A / alt-1` | artwork-variant marker | pass |
 | CASE-02 | C2 | `CARD-A / alt-1 / EN` | `CARD-A / alt-2` | distinct variant marker per alt | pass |
-| CASE-03 | C9 | `CARD-A / base / JP` | `CARD-A / base / EN` | language attribute | non-match |
+| CASE-03 | C9 | `CARD-A / base / JP` | `CARD-A / base / EN` | language attribute | pass |
 
 The placeholders above are fictional and carry no relation to any real card,
 product, price, or artwork.
