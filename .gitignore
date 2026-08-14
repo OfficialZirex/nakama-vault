@@ -42,6 +42,13 @@ cardtrader-*.json
 provider-response*.json
 crosswalk*.json
 
+# Local-only third-party card media and provider screenshots
+**/card-images/
+assets/cards/
+assets/artwork/
+screenshots/provider/
+screenshots/third-party/
+
 # Editor and operating-system noise
 .DS_Store
 Thumbs.db
