@@ -1,110 +1,135 @@
-# M0 — Cardmarket Local Import, Cache and Display Rights Review
+# M0 - Cardmarket Local Import, Cache and Display Rights Review
 
-Issue: [#6 — Review Cardmarket local import, cache and display rights](https://github.com/OfficialZirex/nakama-vault/issues/6)
-Milestone: M0 — Data feasibility
-Inspection dates: 2026-08-08 (download announcement, price-file schema), 2026-08-12 (API terms page, GTC page)
+Issue: [#6 - Review Cardmarket local import, cache and display rights](https://github.com/OfficialZirex/nakama-vault/issues/6)
+
+Milestone: M0 - Data feasibility
+
+Inspection dates: 2026-08-08, 2026-08-12, and 2026-08-14
 
 **This is an engineering-governance review, not legal advice, and it does not
-claim legal certainty.** It records what the official, publicly reachable
-sources do and do not state, and which uses require written clarification before
-they may be relied on. Any use the published terms do not clearly cover stays
-gated on written permission and a Human-Owner decision.
+claim legal certainty.** It records the narrow application use supported by
+Cardmarket's published material and keeps every broader use gated.
 
 ## 1. Goal
 
-Determine the permitted boundary for a **user-supplied** Cardmarket catalog and
-price-file workflow in a strictly local, single-user, loopback-only application.
-Separate the safe local uses from those that need explicit permission.
+Determine the boundary for a user-supplied Cardmarket catalog and price-file
+workflow in a strictly local, single-user, loopback-only application. Keep the
+manual download route separate from Cardmarket's authenticated API and from
+the MVP-prohibited automatic acquisition route.
 
 ## 2. Method and evidence status
 
-- Reviewed the official download announcement and the official API help page.
-- Attempted to machine-read the One Piece General Terms and Conditions (GTC)
-  page; it returned **HTTP 403** (bot protection) and could **not** be
-  machine-verified at inspection. Its URL is recorded; its clauses must be read
-  manually by the Human-Owner, and any use they do not clearly permit stays
-  gated.
-- No catalog file, price rows, real product IDs, prices, or account data were
-  downloaded into the repository. Schema-level facts (for example, the price
-  file has no currency field; the only accepted product category is `1621`) are
-  public constants and are stated without any row data.
+- Reviewed Cardmarket's 2024 download announcement and 2025 "Scryfall x
+  Cardmarket" article. Together they describe catalog and price files for all
+  games as publicly downloadable and say that the data may be imported and
+  incorporated into applications without another permission or access point.
+- Reviewed the current German One Piece GTC dated 2026-01-26, especially
+  section 9. A direct automated request returned HTTP 403, but the current
+  official page text was available for inspection through indexed results.
+  Section 9 is expressly about authenticated API access; this report does not
+  silently extend its API rules to the separately published download files.
+- Inspected the official One Piece price-guide JSON schema in memory on
+  2026-08-14. The response was JSON with top-level `version`, `createdAt`, and
+  `priceGuides` fields. Neither the top level nor the price-row schema contained
+  a currency field. No response, row, product ID, or price was saved in or
+  copied into the repository.
+- Conclusions below are deliberately narrower than the broadest possible
+  reading of the sources. Published support for importing data into an
+  application is not treated as permission to republish raw files, copy
+  provider assets, host a public service, or automate acquisition.
 
 ## 3. Official sources
 
-| Source | Status at inspection | Relevance |
-|--------|----------------------|-----------|
-| Download announcement (price guide + product catalogue opened to all users; price guide daily; catalogue on new releases; "may not always be 100% up to date") | Reachable (2026-08-08) | Establishes that access was widened beyond API users. |
-| API help page — "Currently, we are not accepting applications for access to the Cardmarket API" | Reachable (2026-08-12) | The keyed API is not an available route; it does not restrict the downloads. |
-| One Piece General Terms and Conditions (GTC) | **HTTP 403** (2026-08-12) | Not machine-verified; reuse/redistribution language unread; treat unresolved uses as requiring written clarification. |
+| Source | Status at inspection | Narrow relevance |
+|--------|----------------------|------------------|
+| [Scryfall x Cardmarket](https://www.cardmarket.com/en/Insight/Articles/scryfall-x-cardmarket) | Published 2025-07-15; indexed official text inspected 2026-08-14 | Says Cardmarket's complete product catalog and price parameters are publicly available and may be imported and incorporated into applications without another permission or access point. |
+| [Download announcement](https://news.cardmarket.com/en/DragonBallSuper/were-making-the-price-guide-and-product-catalogue-available-for-download) | Directly reachable 2026-08-14 | Says the price guide and product catalog are downloadable for all games; price data is updated daily and catalog data on new releases, so files can be stale. |
+| [German One Piece GTC](https://www.cardmarket.com/de/OnePiece/Policies/GeneralTermsAndConditions) | Terms dated 2026-01-26; indexed official text inspected 2026-08-14; direct automated request returned HTTP 403 | Section 9 governs token/App-Key API access and API-derived external display. Section 10 restricts dissemination and public reproduction of platform or user content; this report does not decide how that rule applies to the separate download files and therefore keeps broader uses gated. |
+| [API help page](https://help.cardmarket.com/en/cardmarket-api) | Reachable 2026-08-12 | Says new API-access applications are not currently accepted. It does not establish that existing API users have lost access and is not the basis for the download route. |
+| [One Piece price-guide JSON](https://downloads.s3.cardmarket.com/productCatalog/priceGuide/price_guide_18.json) | HTTP 200 and schema inspected in memory 2026-08-14 | Reproducible source for the absence of a currency field; no provider row data is reproduced here. |
 
-Links:
+## 4. GTC section 9: API rules versus download files
 
-- <https://news.cardmarket.com/en/Magic/were-making-the-price-guide-and-product-catalogue-available-for-download>
-- <https://help.cardmarket.com/en/cardmarket-api>
-- <https://www.cardmarket.com/en/OnePiece/Policies/GeneralTermsAndConditions>
+The current German One Piece GTC section 9 is titled "Nutzung der
+API-Schnittstelle". It covers permanent access tokens for members and App-Keys
+for commercial app developers. Its restrictions are phrased around data access
+and display **through the API**, including prior text-form consent for external
+display of cards and prices obtained through that API route.
 
-**Key gap:** opening the downloads for access grants access, not an explicit
-reuse, caching, or redistribution licence. No source reviewed grants one.
+The downloadable-file route is separately described in Cardmarket's later
+publications. The 2025 article expressly supports importing and incorporating
+the catalog and price data into applications without another permission or
+access point. This report therefore records the API and download routes as
+distinct sources. It does not claim that section 9 is irrelevant to every use,
+that the publications override the GTC, or that either source grants rights to
+images, card text, logos, raw-file redistribution, or public hosting.
 
-## 4. Conclusions per use mode
+## 5. Conclusions per use mode
 
-Scope of every "permitted" conclusion below: **strictly local, single-user,
-loopback-only, non-redistributed** use, where a human performs the download.
+`Supported for the local MVP` means the narrow use follows from Cardmarket's
+published application-use statement within this project's stricter local-only
+guardrails. It is not a legal guarantee.
 
-| Use mode | Conclusion | Basis and condition |
-|----------|------------|---------------------|
-| **Manual import** (user downloads the file under their own Cardmarket session and uploads it into the local app) | Permitted for local personal use | The human performs the terms-relevant download; the app ingests a user-supplied file. Lowest exposure. This is the only acquisition path in the MVP. |
-| **Local persistence / cache** | Permitted for local personal use | Parsed data stored in the user's own local database for their own use; never redistributed. Loopback-only. |
-| **Local display** (values shown in the single user's own UI) | Permitted for local personal use | Private, single-user rendering; **not** a public display. |
-| **Derived valuation** (deck/collection totals) | Permitted for local personal use | Transformed, derived personal figures labelled as a reference value; missing prices stay visible and never become `0 EUR`. |
-| **Automatic download / sync** (app or server fetching Cardmarket files) | **Prohibited in the MVP** | Requires explicit permission **and** Human-Owner approval. Matches the durable `AGENTS.md` rule: no `/prices/sync`, no scheduled download, no automatic external sync. |
-| **Redistribution / public hosting / hosted demo** | **Blocked** | No reviewed source grants reuse or redistribution. Requires written permission before any non-local exposure. |
+| Use mode | MVP conclusion | Basis and boundary |
+|----------|----------------|--------------------|
+| **Manual import** (a user downloads a public file and uploads it into the local app) | **Supported for the local MVP** | Directly within the published import/incorporation use. This remains the only MVP acquisition path. No Cardmarket account session is assumed or required by this report. |
+| **Local persistence / cache** | **Supported for the local MVP** | Narrow implementation consequence of incorporating the data into a local application. Cardmarket states no retention period in the reviewed publications, so the app stores only the current user-supplied snapshot and exposes its date. |
+| **Local display** | **Supported for the local MVP** | Limited to downloaded catalog fields and price parameters in a loopback-only, single-user UI. It does not cover provider images, card text, logos, or public display. |
+| **Derived valuation** | **Supported for the local MVP** | A locally computed use of imported price parameters. Values remain labelled as reference values; missing mappings or quotes stay visible and never become `0 EUR`. |
+| **Automatic download / sync** | **Prohibited by project policy** | The MVP deliberately does not extrapolate public download access into polling or synchronization. It requires a dedicated rights decision and Tobias approval; no `/prices/sync`, scheduler, or server-side fetch is allowed. |
+| **Raw-file redistribution / public hosting / hosted demo** | **Blocked and unresolved** | The reviewed application-use statement is not treated as a grant to republish exports or expose a public service. GTC section 10 and other applicable rights would need a separate review and, where necessary, written clarification. |
+| **Provider images, card text, or logos** | **Blocked and out of scope** | These assets are not part of the catalog/price-data authorization relied on here and remain excluded by the public-repository guardrail. |
 
-## 5. EUR currency assumption
+## 6. EUR currency assumption
 
-The price file contains **no currency field**. EUR is an **external assumption**
-based on Cardmarket being a EUR-denominated marketplace; it is **not** encoded in
-the file. The importer fixes the currency to EUR and must document this as an
-external assumption at the point of import (consistent with `AGENTS.md`).
+The official price-guide JSON contains **no currency field** at the top level
+or in the row schema. EUR is therefore an **external project assumption**, not
+a value derived from the file. The importer fixes the currency to EUR and must
+show that assumption to the user. The source inspection proves only that the
+currency is absent; this report does not claim that Cardmarket encoded or
+contractually guaranteed EUR in the file.
 
-## 6. Cache duration and staleness
+## 7. Cache duration and staleness
 
-- Quotes refresh only on a new manual import; there is no time-based background
-  refresh.
-- On import, the previous Cardmarket quote snapshot is atomically replaced; a
-  product whose new value is `null` or `0` loses its old quote (`missing_quote`),
-  so stale values never survive.
-- The displayed "as-of" date is the file's own date, surfaced to the user; the
-  file may not be fully current per the announcement.
+- Quotes refresh only after a new manual upload; there is no background fetch.
+- The previous Cardmarket quote snapshot is atomically replaced. A new `null`
+  or `0` removes the old quote so stale values do not survive as current data.
+- The source date is displayed. Cardmarket's announcement warns that the files
+  may not always be fully current.
+- No reviewed publication sets a cache-retention duration. Any later retention
+  or history feature needs its own scoped decision.
 
-## 7. Requires written clarification / Human-Owner decision
+## 8. Requires later written clarification or a Human-Owner decision
 
-- Exact reuse/caching/display language in the GTC (403 at inspection) — read
-  manually; confirm nothing there contradicts §4.
-- Any future non-local exposure (public hosting, shared instance, hosted demo).
-- A separate, unresolved risk to raise with counsel before any public/commercial
-  use: EU sui-generis **database rights** may protect systematic reuse of a
-  substantial part of Cardmarket's catalog/price database independently of
-  copyright. Flagged as a risk to clarify, **not** a legal determination here.
-- Automatic acquisition of any kind — remains prohibited until explicit
-  permission and Human-Owner approval are documented.
+- Any automatic acquisition, even though the files are publicly reachable.
+- Any raw-file redistribution, public/shared instance, hosted demo, or public
+  valuation service.
+- Any use of provider images, card text, logos, or other assets outside the
+  documented catalog and price parameters.
+- Any material change in Cardmarket's publications or GTC.
+- Before public or commercial use, a separate review of applicable database,
+  copyright, trademark, and contract constraints. This is a risk flag, not a
+  legal determination.
 
-## 8. Decision fed to the Issue #9 gate
+An unresolved use stays disabled until a later official publication expressly
+covers it or written clarification is recorded, and Tobias approves the change.
 
-For the local, single-user MVP: **manual user import + local persistence + local
-display + derived reference valuation are the approved path.** Automatic
-download and any redistribution/public hosting are **out of scope and blocked**
-pending written permission and a Human-Owner decision. This conclusion is an
-input to the M0 gate (#9), not a standalone approval.
+## 9. Decision supplied to the Issue #9 gate
 
-## 9. Boundary note
+The evidence supports proposing **manual user upload, local persistence, local
+display of catalog/price fields, and derived local reference valuation** as the
+MVP route. Tobias accepts or rejects that route at the M0 gate. Automatic
+acquisition, redistribution, public hosting, hosted demos, and provider assets
+remain blocked. This report is an input to Issue #9, not a standalone approval.
 
-No downloaded catalog, price rows, real product IDs, prices, or account
-information are committed. Only method, official source links, inspection dates,
-and conclusions appear here, per the M0 reporting rule in
-[`AGENTS.md`](../../AGENTS.md).
+## 10. Public repository boundary
 
-## 10. References
+No downloaded catalog, price rows, real product IDs, prices, account
+information, images, card text, or logos are committed. Only method, official
+source links, inspection dates, conclusions, and publicly documented schema
+field names appear here, per [`AGENTS.md`](../../AGENTS.md).
 
-- [`AGENTS.md`](../../AGENTS.md) — durable Cardmarket data rules and M0 reporting boundary.
-- [`PLAN.md`](../../PLAN.md) — roadmap and durable decisions.
+## 11. References
+
+- [`AGENTS.md`](../../AGENTS.md) - durable Cardmarket data rules and M0 reporting boundary.
+- [`PLAN.md`](../../PLAN.md) - roadmap and durable decisions.
