@@ -43,6 +43,7 @@ provider-response*.json
 crosswalk*.json
 
 # Local-only third-party card media and provider screenshots
+# Accidental-add guard only; Issue #15 will enforce tracked and force-added files.
 **/card-images/
 assets/cards/
 assets/artwork/
