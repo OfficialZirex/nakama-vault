@@ -23,11 +23,10 @@ the MVP-prohibited automatic acquisition route.
   Cardmarket" article. Together they describe catalog and price files for all
   games as publicly downloadable and say that the data may be imported and
   incorporated into applications without another permission or access point.
-- Reviewed the current German One Piece GTC dated 2026-01-26, especially
-  section 9. A direct automated request returned HTTP 403, but the current
-  official page text was available for inspection through indexed results.
-  Section 9 is expressly about authenticated API access; this report does not
-  silently extend its API rules to the separately published download files.
+- Attempted to inspect the current German One Piece GTC, including section 9.
+  A direct automated request returned HTTP 403. Search-indexed excerpts are not
+  treated as direct verification, and no conclusion in this report relies on
+  the content of section 9 or section 10.
 - Inspected the official One Piece price-guide JSON schema in memory on
   2026-08-14. The response was JSON with top-level `version`, `createdAt`, and
   `priceGuides` fields. Neither the top level nor the price-row schema contained
@@ -44,25 +43,21 @@ the MVP-prohibited automatic acquisition route.
 |--------|----------------------|------------------|
 | [Scryfall x Cardmarket](https://www.cardmarket.com/en/Insight/Articles/scryfall-x-cardmarket) | Published 2025-07-15; indexed official text inspected 2026-08-14 | Says Cardmarket's complete product catalog and price parameters are publicly available and may be imported and incorporated into applications without another permission or access point. |
 | [Download announcement](https://news.cardmarket.com/en/DragonBallSuper/were-making-the-price-guide-and-product-catalogue-available-for-download) | Directly reachable 2026-08-14 | Says the price guide and product catalog are downloadable for all games; price data is updated daily and catalog data on new releases, so files can be stale. |
-| [German One Piece GTC](https://www.cardmarket.com/de/OnePiece/Policies/GeneralTermsAndConditions) | Terms dated 2026-01-26; indexed official text inspected 2026-08-14; direct automated request returned HTTP 403 | Section 9 governs token/App-Key API access and API-derived external display. Section 10 restricts dissemination and public reproduction of platform or user content; this report does not decide how that rule applies to the separate download files and therefore keeps broader uses gated. |
+| [German One Piece GTC](https://www.cardmarket.com/de/OnePiece/Policies/GeneralTermsAndConditions) | Direct automated request returned HTTP 403 on 2026-08-14; clause text was not directly verified | Recorded for later direct or Human-Owner review only. No permission or restriction conclusion in this report relies on section 9 or section 10. |
 | [API help page](https://help.cardmarket.com/en/cardmarket-api) | Reachable 2026-08-12 | Says new API-access applications are not currently accepted. It does not establish that existing API users have lost access and is not the basis for the download route. |
 | [One Piece price-guide JSON](https://downloads.s3.cardmarket.com/productCatalog/priceGuide/price_guide_18.json) | HTTP 200 and schema inspected in memory 2026-08-14 | Reproducible source for the absence of a currency field; no provider row data is reproduced here. |
 
-## 4. GTC section 9: API rules versus download files
+## 4. GTC verification boundary
 
-The current German One Piece GTC section 9 is titled "Nutzung der
-API-Schnittstelle". It covers permanent access tokens for members and App-Keys
-for commercial app developers. Its restrictions are phrased around data access
-and display **through the API**, including prior text-form consent for external
-display of cards and prices obtained through that API route.
+The GTC page could not be inspected directly, so this report does not assert
+the title, scope, or effect of section 9 or section 10. The positive basis for
+the local MVP route is limited to Cardmarket's official publications about
+downloadable data. Treating those publications as the evidence source is a
+method boundary, not an interpretation that they override or displace the GTC.
 
-The downloadable-file route is separately described in Cardmarket's later
-publications. The 2025 article expressly supports importing and incorporating
-the catalog and price data into applications without another permission or
-access point. This report therefore records the API and download routes as
-distinct sources. It does not claim that section 9 is irrelevant to every use,
-that the publications override the GTC, or that either source grants rights to
-images, card text, logos, raw-file redistribution, or public hosting.
+Before any broader use, the applicable GTC text must be directly reviewed or
+clarified. Images, card text, logos, raw-file redistribution, public hosting,
+and automatic acquisition remain gated independently of any unverified clause.
 
 ## 5. Conclusions per use mode
 
@@ -77,7 +72,7 @@ guardrails. It is not a legal guarantee.
 | **Local display** | **Supported for the local MVP** | Limited to downloaded catalog fields and price parameters in a loopback-only, single-user UI. It does not cover provider images, card text, logos, or public display. |
 | **Derived valuation** | **Supported for the local MVP** | A locally computed use of imported price parameters. Values remain labelled as reference values; missing mappings or quotes stay visible and never become `0 EUR`. |
 | **Automatic download / sync** | **Prohibited by project policy** | The MVP deliberately does not extrapolate public download access into polling or synchronization. It requires a dedicated rights decision and Tobias approval; no `/prices/sync`, scheduler, or server-side fetch is allowed. |
-| **Raw-file redistribution / public hosting / hosted demo** | **Blocked and unresolved** | The reviewed application-use statement is not treated as a grant to republish exports or expose a public service. GTC section 10 and other applicable rights would need a separate review and, where necessary, written clarification. |
+| **Raw-file redistribution / public hosting / hosted demo** | **Blocked and unresolved** | The reviewed application-use statement is not treated as a grant to republish exports or expose a public service. No directly verified source reviewed here supports those uses; they require a separate review and, where necessary, written clarification. |
 | **Provider images, card text, or logos** | **Blocked and out of scope** | These assets are not part of the catalog/price-data authorization relied on here and remain excluded by the public-repository guardrail. |
 
 ## 6. EUR currency assumption
